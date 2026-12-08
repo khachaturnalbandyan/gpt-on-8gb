@@ -55,25 +55,35 @@ def load_model(path, device):
 
 
 class ModelPlayer:
-    def __init__(self, model, vocab, device, temperature, generator):
+    def __init__(self, model, vocab, device, temperature, generator, retry_temperature=None):
+        """retry_temperature: used when the same prompt is sampled again (a retry after an illegal move).
+        Needed with temperature 0: a greedy retry would repeat the same illegal move."""
         self.model, self.vocab, self.device = model, vocab, device
         self.stoi = {ch: i for i, ch in enumerate(vocab)}
         self.temperature = temperature
+        self.retry_temperature = temperature if retry_temperature is None else retry_temperature
         self.generator = generator
+        self.last_prompt = None
+
+    def temperature_for(self, prompt):
+        is_retry = prompt == self.last_prompt
+        self.last_prompt = prompt
+        return self.retry_temperature if is_retry else self.temperature
 
     @torch.no_grad()
     def sample_move(self, prompt):
         """Characters after the prompt, up to the first space or ';'."""
+        temperature = self.temperature_for(prompt)
         ids = [self.stoi[ch] for ch in prompt]
         block = self.model.config.block_size
         move = ""
         for _ in range(MAX_MOVE_CHARS):
             tokens = torch.tensor([ids[-block:]], device=self.device)
             logits = self.model(tokens)[0][0, -1].float()
-            if self.temperature == 0:
+            if temperature == 0:
                 next_id = int(logits.argmax())
             else:
-                probs = torch.softmax(logits / self.temperature, dim=-1).cpu()
+                probs = torch.softmax(logits / temperature, dim=-1).cpu()
                 next_id = int(torch.multinomial(probs, 1, generator=self.generator))
             ch = self.vocab[next_id]
             if ch in MOVE_END:
@@ -217,6 +227,8 @@ def main():
     parser.add_argument("--games", type=int, default=10, help="per level, colours alternate")
     parser.add_argument("--retries", type=int, default=5)
     parser.add_argument("--temperature", type=float, default=0.7)
+    parser.add_argument("--retry-temperature", type=float, default=None,
+                        help="temperature for retries after an illegal move (default: --temperature)")
     parser.add_argument("--sf-time", type=float, default=None,
                         help="fixed Stockfish seconds per move (default 0.05 for --skills; --elo uses --sf-clock)")
     parser.add_argument("--sf-clock", default=None,
@@ -242,11 +254,13 @@ def main():
 
     generator = torch.Generator().manual_seed(args.seed)
     model, vocab, state = load_model(args.checkpoint, args.device)
-    player = ModelPlayer(model, vocab, args.device, args.temperature, generator)
+    player = ModelPlayer(model, vocab, args.device, args.temperature, generator, args.retry_temperature)
     out = args.out or Path("results") / f"games-{args.checkpoint.parent.name}-{args.checkpoint.stem}-{kind}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     meta = {"checkpoint": str(args.checkpoint), "step": state.get("step"), "minutes": state.get("minutes"),
-            "temperature": args.temperature, "retries": args.retries, "sf_time": sf_time,
+            "temperature": args.temperature,
+            "retry_temperature": args.temperature if args.retry_temperature is None else args.retry_temperature,
+            "retries": args.retries, "sf_time": sf_time,
             "sf_clock": f"{sf_clock[0]:g}+{sf_clock[1]:g}" if sf_clock else None}
 
     summary = {}

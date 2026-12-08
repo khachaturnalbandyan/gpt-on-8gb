@@ -1,0 +1,23 @@
+[
+  {
+    "checkpoint": "runs/chess-50m-12h/ckpt_h12.pt",
+    "val_bin": "data/val.bin",
+    "chars": 6535168,
+    "val_loss": 0.3641,
+    "train_val_loss": 0.363134491443634
+  },
+  {
+    "checkpoint": "runs/chess-50m-3m-lr3e-4/ckpt_h12.pt",
+    "val_bin": "data/val.bin",
+    "chars": 6535168,
+    "val_loss": 0.3427,
+    "train_val_loss": 0.3448029547929764
+  },
+  {
+    "checkpoint": "runs/chess-50m-3m-lr3e-4/best.pt",
+    "val_bin": "data/val.bin",
+    "chars": 6535168,
+    "val_loss": 0.3431,
+    "train_val_loss": 0.3411886394023895
+  }
+]

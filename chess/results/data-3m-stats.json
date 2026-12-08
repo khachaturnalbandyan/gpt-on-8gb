@@ -1,0 +1,43 @@
+{
+  "source": [
+    "lichess_db_standard_rated_2017-01.pgn.zst",
+    "lichess_db_standard_rated_2017-02.pgn.zst",
+    "lichess_db_standard_rated_2017-03.pgn.zst"
+  ],
+  "filters": {
+    "min_elo_both": 1800,
+    "min_estimated_seconds": 180,
+    "min_plies": 20,
+    "dropped_terminations": [
+      "Abandoned",
+      "Rules infraction",
+      "Unterminated"
+    ]
+  },
+  "games_read": 32222392,
+  "games_kept": 4567459,
+  "rejected": {
+    "low_elo": 24919581,
+    "bullet_or_no_clock": 2638681,
+    "bad_termination": 18047,
+    "too_short": 78624
+  },
+  "train_chars": 1916735063,
+  "val_chars": 19289799,
+  "mean_plies_kept": 76.7,
+  "avg_elo_histogram": {
+    "1800": 1314160,
+    "1900": 1514370,
+    "2000": 924592,
+    "2100": 468798,
+    "2200": 216919,
+    "2300": 83472,
+    "2400": 31657,
+    "2500": 11140,
+    "2600": 1823,
+    "2700": 432,
+    "2800": 95,
+    "2900": 1
+  },
+  "seconds": 1116
+}

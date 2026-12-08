@@ -1,0 +1,179 @@
+{"event": "start", "name": "chess-50m-3m-ft-long", "parameters": 50947072, "config": {"vocab_size": 32, "block_size": 1024, "n_layer": 16, "n_head": 8, "n_embd": 512, "dropout": 0.0, "gradient_checkpointing": false}, "batch_size": 16, "accumulation": 2, "optimizer": "adamw", "lr": 0.0001, "hours": 3.0, "init_from": "runs/chess-50m-3m-lr3e-4/ckpt_h12.pt", "tokens_per_step": 32768, "train_chars": 1109281001, "device": "NVIDIA GeForce RTX 4060 Laptop GPU"}
+{"event": "eval", "step": 0, "tokens_seen": 0, "epochs": 0.0, "minutes": 0.0, "val_loss": 0.3403, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be4 13.Nd2 Bg6 14.h4 b5 15.h5 Bd3 16.Nf3 Qd7 17.Bxd3 cxd3 18.Qxd3 Ne4 19.Bxe7 Rxe7 20.Rxe4 dxe4 21.Qxe4 Rxe4 22.Nxe4 Re8 ;1.d4 Nf6 2.c4 c5 3.e3 cxd4 4.exd4 d5 5.Nc3 Nc6 6.Nf3 Bg4 7.Be3 e6 8"}
+{"event": "checkpoint", "file": "ckpt_h00.pt", "step": 0, "minutes": 0.0}
+{"event": "train", "step": 100, "loss": 0.3406, "lr": 3.24e-05, "minutes": 1.17}
+{"event": "train", "step": 200, "loss": 0.3414, "lr": 6.42e-05, "minutes": 2.31}
+{"event": "resume", "name": "chess-50m-3m-ft-long", "parameters": 50947072, "config": {"vocab_size": 32, "block_size": 1024, "n_layer": 16, "n_head": 8, "n_embd": 512, "dropout": 0.0, "gradient_checkpointing": false}, "batch_size": 16, "accumulation": 2, "optimizer": "adamw", "lr": 0.0001, "hours": 3.0, "init_from": "runs/chess-50m-3m-lr3e-4/ckpt_h12.pt", "tokens_per_step": 32768, "train_chars": 1109281001, "device": "NVIDIA GeForce RTX 4060 Laptop GPU", "step": 0, "minutes": 0.0}
+{"event": "train", "step": 100, "loss": 0.3406, "lr": 3.14e-05, "minutes": 1.13}
+{"event": "train", "step": 200, "loss": 0.3413, "lr": 6.32e-05, "minutes": 2.27}
+{"event": "train", "step": 300, "loss": 0.3596, "lr": 9.49e-05, "minutes": 3.42}
+{"event": "train", "step": 400, "loss": 0.3385, "lr": 0.0001, "minutes": 4.56}
+{"event": "train", "step": 500, "loss": 0.3458, "lr": 0.0001, "minutes": 5.7}
+{"event": "train", "step": 600, "loss": 0.3449, "lr": 9.99e-05, "minutes": 6.85}
+{"event": "train", "step": 700, "loss": 0.3329, "lr": 9.99e-05, "minutes": 7.99}
+{"event": "train", "step": 800, "loss": 0.3468, "lr": 9.98e-05, "minutes": 9.13}
+{"event": "train", "step": 900, "loss": 0.3558, "lr": 9.97e-05, "minutes": 10.27}
+{"event": "train", "step": 1000, "loss": 0.3499, "lr": 9.96e-05, "minutes": 11.42}
+{"event": "train", "step": 1100, "loss": 0.3449, "lr": 9.94e-05, "minutes": 12.56}
+{"event": "train", "step": 1200, "loss": 0.3502, "lr": 9.93e-05, "minutes": 13.7}
+{"event": "train", "step": 1300, "loss": 0.336, "lr": 9.91e-05, "minutes": 14.84}
+{"event": "eval", "step": 1313, "tokens_seen": 43024384, "epochs": 0.039, "minutes": 15.0, "val_loss": 0.3496, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.e5 Nc6 5.Nf3 cxd4 6.cxd4 Qb6 7.Be2 Nge7 8.Nc3 Nf5 9.Na4 Bb4+ 10.Bd2 Bxd2+ 11.Qxd2 Qc7 12.O-O Bd7 13.Nc5 b6 14.Nxd7 Qxd7 15.Bb5 Rc8 16.Rac1 O-O 17.Qf4 a6 18.Bd3 Na5 19.g4 Ne7 20.Ng5 h6 21.Nh3 Nc4 22.Kh1 g5 23.Qf6 Nxb2 24.f4 Nxd3 25.fxg5 hxg5 26.Nxg5 Qb5 27.Rg1 Rc2 28.Qh6 Nxc1 29"}
+{"event": "train", "step": 1400, "loss": 0.343, "lr": 9.89e-05, "minutes": 16.03}
+{"event": "train", "step": 1500, "loss": 0.3493, "lr": 9.87e-05, "minutes": 17.18}
+{"event": "train", "step": 1600, "loss": 0.3621, "lr": 9.85e-05, "minutes": 18.32}
+{"event": "train", "step": 1700, "loss": 0.3561, "lr": 9.82e-05, "minutes": 19.46}
+{"event": "train", "step": 1800, "loss": 0.3606, "lr": 9.8e-05, "minutes": 20.6}
+{"event": "train", "step": 1900, "loss": 0.3517, "lr": 9.77e-05, "minutes": 21.75}
+{"event": "train", "step": 2000, "loss": 0.3544, "lr": 9.74e-05, "minutes": 22.89}
+{"event": "train", "step": 2100, "loss": 0.3369, "lr": 9.71e-05, "minutes": 24.03}
+{"event": "train", "step": 2200, "loss": 0.3493, "lr": 9.67e-05, "minutes": 25.18}
+{"event": "train", "step": 2300, "loss": 0.3633, "lr": 9.64e-05, "minutes": 26.32}
+{"event": "train", "step": 2400, "loss": 0.35, "lr": 9.6e-05, "minutes": 27.46}
+{"event": "train", "step": 2500, "loss": 0.35, "lr": 9.56e-05, "minutes": 28.6}
+{"event": "train", "step": 2600, "loss": 0.3276, "lr": 9.52e-05, "minutes": 29.75}
+{"event": "eval", "step": 2622, "tokens_seen": 85917696, "epochs": 0.077, "minutes": 30.01, "val_loss": 0.3493, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Be7 8.O-O O-O 9.Re1 Nc6 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h4 b5 15.h5 b4 16.h6 g6 17.Qf4 Nh5 18.Bxe7 Nxe7 19.Qg5 Ng8 20.Nxh5 gxh5 21.Qxh5 Qe7 22.Ng5 Kh8 23.Bf3 Qf6 24.Re5 Nxh6 25.Rae1 Nf5 26.g4 Nxd4 27.cxd4 Qxg5 28.Qxg5 Rg8 29.Qf"}
+{"event": "train", "step": 2700, "loss": 0.3507, "lr": 9.48e-05, "minutes": 30.93}
+{"event": "train", "step": 2800, "loss": 0.3419, "lr": 9.43e-05, "minutes": 32.07}
+{"event": "train", "step": 2900, "loss": 0.3472, "lr": 9.39e-05, "minutes": 33.21}
+{"event": "train", "step": 3000, "loss": 0.3463, "lr": 9.34e-05, "minutes": 34.36}
+{"event": "train", "step": 3100, "loss": 0.3398, "lr": 9.29e-05, "minutes": 35.5}
+{"event": "train", "step": 3200, "loss": 0.3295, "lr": 9.24e-05, "minutes": 36.64}
+{"event": "train", "step": 3300, "loss": 0.3516, "lr": 9.19e-05, "minutes": 37.78}
+{"event": "train", "step": 3400, "loss": 0.3433, "lr": 9.14e-05, "minutes": 38.93}
+{"event": "train", "step": 3500, "loss": 0.3537, "lr": 9.08e-05, "minutes": 40.07}
+{"event": "train", "step": 3600, "loss": 0.3473, "lr": 9.03e-05, "minutes": 41.21}
+{"event": "train", "step": 3700, "loss": 0.3418, "lr": 8.97e-05, "minutes": 42.35}
+{"event": "train", "step": 3800, "loss": 0.3368, "lr": 8.91e-05, "minutes": 43.5}
+{"event": "train", "step": 3900, "loss": 0.3478, "lr": 8.85e-05, "minutes": 44.64}
+{"event": "eval", "step": 3931, "tokens_seen": 128811008, "epochs": 0.116, "minutes": 45.0, "val_loss": 0.3439, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Bd6 7.Be3 Ne7 8.Nbd2 b5 9.a3 O-O 10.Qc2 f5 11.Bg5 Nbc6 12.O-O-O a5 13.h4 b4 14.axb4 axb4 15.Nb1 bxc3 16.Nxc3 Qb6 17.Nxd5 Qa6 18.Bxc4 Kh8 19.Bxa6 Bxa6 20.Bxe7 Nxe7 21.Nxe7 Bxe7 22.Ng5 Bxg5+ 23.hxg5 Be2 24.Qc7 Bxd1 25.Rxd1 h6 26.gxh6 gxh6 27.Qf4 Rf7 28.Qx"}
+{"event": "train", "step": 4000, "loss": 0.3436, "lr": 8.79e-05, "minutes": 45.82}
+{"event": "train", "step": 4100, "loss": 0.3555, "lr": 8.72e-05, "minutes": 46.96}
+{"event": "train", "step": 4200, "loss": 0.3466, "lr": 8.66e-05, "minutes": 48.1}
+{"event": "train", "step": 4300, "loss": 0.3469, "lr": 8.59e-05, "minutes": 49.25}
+{"event": "train", "step": 4400, "loss": 0.3481, "lr": 8.53e-05, "minutes": 50.39}
+{"event": "train", "step": 4500, "loss": 0.3379, "lr": 8.46e-05, "minutes": 51.53}
+{"event": "train", "step": 4600, "loss": 0.3504, "lr": 8.39e-05, "minutes": 52.67}
+{"event": "train", "step": 4700, "loss": 0.3449, "lr": 8.32e-05, "minutes": 53.82}
+{"event": "train", "step": 4800, "loss": 0.3543, "lr": 8.25e-05, "minutes": 54.96}
+{"event": "train", "step": 4900, "loss": 0.3516, "lr": 8.17e-05, "minutes": 56.1}
+{"event": "train", "step": 5000, "loss": 0.3476, "lr": 8.1e-05, "minutes": 57.24}
+{"event": "train", "step": 5100, "loss": 0.3525, "lr": 8.02e-05, "minutes": 58.39}
+{"event": "train", "step": 5200, "loss": 0.3553, "lr": 7.95e-05, "minutes": 59.53}
+{"event": "eval", "step": 5241, "tokens_seen": 171737088, "epochs": 0.155, "minutes": 60.01, "val_loss": 0.3519, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h4 b5 15.h5 b4 16.h6 g6 17.Qf4 Nh5 18.Bxe7 Nxe7 19.Qg5 Nxg3 20.fxg3 Nf5 21.g4 Nd6 22.Ne5 Qc7 23.Bf3 Ne4 24.Bxe4 dxe4 25.Rxe4 bxc3 26.bxc3 Qb6 27.Rf1 Rf8 28.Kh1 Qb2 29.Nxf7"}
+{"event": "checkpoint", "file": "ckpt_h01.pt", "step": 5241, "minutes": 60.01}
+{"event": "train", "step": 5300, "loss": 0.3442, "lr": 7.87e-05, "minutes": 60.71}
+{"event": "train", "step": 5400, "loss": 0.3514, "lr": 7.79e-05, "minutes": 61.85}
+{"event": "train", "step": 5500, "loss": 0.3493, "lr": 7.71e-05, "minutes": 63.0}
+{"event": "train", "step": 5600, "loss": 0.34, "lr": 7.63e-05, "minutes": 64.14}
+{"event": "train", "step": 5700, "loss": 0.3441, "lr": 7.55e-05, "minutes": 65.28}
+{"event": "train", "step": 5800, "loss": 0.345, "lr": 7.47e-05, "minutes": 66.42}
+{"event": "train", "step": 5900, "loss": 0.3629, "lr": 7.38e-05, "minutes": 67.57}
+{"event": "train", "step": 6000, "loss": 0.3465, "lr": 7.3e-05, "minutes": 68.71}
+{"event": "train", "step": 6100, "loss": 0.3321, "lr": 7.21e-05, "minutes": 69.85}
+{"event": "train", "step": 6200, "loss": 0.338, "lr": 7.13e-05, "minutes": 71.0}
+{"event": "train", "step": 6300, "loss": 0.3497, "lr": 7.04e-05, "minutes": 72.14}
+{"event": "train", "step": 6400, "loss": 0.3521, "lr": 6.96e-05, "minutes": 73.28}
+{"event": "train", "step": 6500, "loss": 0.3406, "lr": 6.87e-05, "minutes": 74.42}
+{"event": "eval", "step": 6550, "tokens_seen": 214630400, "epochs": 0.193, "minutes": 75.01, "val_loss": 0.346, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Bd6 7.Be3 Ne7 8.Nbd2 b5 9.a3 O-O 10.Qc2 f5 11.Bg5 Nbc6 12.O-O Be6 13.Rfe1 Qd7 14.Nh4 g6 15.Bh6 Rf7 16.Bf3 Na5 17.Bxd5 Bxd5 18.Re2 Nb3 19.Nxb3 cxb3 20.Qd2 Re8 21.Rae1 Nc8 22.Nf3 Rxe2 23.Rxe2 Re7 24.Be3 Bxf3 25.gxf3 Rg7 26.h4 f4 27.Bxf4 Bxf4 28.Qxf4 Qh3 2"}
+{"event": "train", "step": 6600, "loss": 0.3441, "lr": 6.78e-05, "minutes": 75.6}
+{"event": "train", "step": 6700, "loss": 0.3373, "lr": 6.69e-05, "minutes": 76.74}
+{"event": "train", "step": 6800, "loss": 0.3356, "lr": 6.6e-05, "minutes": 77.89}
+{"event": "train", "step": 6900, "loss": 0.3552, "lr": 6.51e-05, "minutes": 79.03}
+{"event": "train", "step": 7000, "loss": 0.3339, "lr": 6.43e-05, "minutes": 80.17}
+{"event": "train", "step": 7100, "loss": 0.3465, "lr": 6.34e-05, "minutes": 81.31}
+{"event": "train", "step": 7200, "loss": 0.3393, "lr": 6.25e-05, "minutes": 82.46}
+{"event": "train", "step": 7300, "loss": 0.3377, "lr": 6.15e-05, "minutes": 83.6}
+{"event": "train", "step": 7400, "loss": 0.3436, "lr": 6.06e-05, "minutes": 84.74}
+{"event": "train", "step": 7500, "loss": 0.3443, "lr": 5.97e-05, "minutes": 85.89}
+{"event": "train", "step": 7600, "loss": 0.3565, "lr": 5.88e-05, "minutes": 87.03}
+{"event": "train", "step": 7700, "loss": 0.3453, "lr": 5.79e-05, "minutes": 88.17}
+{"event": "train", "step": 7800, "loss": 0.3474, "lr": 5.7e-05, "minutes": 89.31}
+{"event": "eval", "step": 7860, "tokens_seen": 257556480, "epochs": 0.232, "minutes": 90.01, "val_loss": 0.3464, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.e5 Nc6 5.Nf3 cxd4 6.cxd4 Qb6 7.Be2 Nge7 8.Nc3 Nf5 9.Na4 Qa5+ 10.Bd2 Bb4 11.Nc3 Nfxd4 12.Nxd4 Qxd2+ 13.Qxd2 Nxd4 14.Qxd4 Bxc3+ 15.bxc3 b6 16.Bb5+ Bd7 17.Bxd7+ Kxd7 18.Qa4+ Kc7 19.Qa6 Kb8 20.O-O Rc8 21.Rac1 Rc7 22.f4 Rhc8 23.Rf3 Rc4 24.g3 R8c7 25.Qd3 g6 26.g4 h5 27.h3 Rc8 28.gxh5"}
+{"event": "train", "step": 7900, "loss": 0.3361, "lr": 5.6e-05, "minutes": 90.49}
+{"event": "train", "step": 8000, "loss": 0.3282, "lr": 5.51e-05, "minutes": 91.63}
+{"event": "train", "step": 8100, "loss": 0.3505, "lr": 5.42e-05, "minutes": 92.78}
+{"event": "train", "step": 8200, "loss": 0.3396, "lr": 5.33e-05, "minutes": 93.92}
+{"event": "train", "step": 8300, "loss": 0.3391, "lr": 5.24e-05, "minutes": 95.06}
+{"event": "train", "step": 8400, "loss": 0.3466, "lr": 5.15e-05, "minutes": 96.21}
+{"event": "train", "step": 8500, "loss": 0.3411, "lr": 5.06e-05, "minutes": 97.35}
+{"event": "train", "step": 8600, "loss": 0.3319, "lr": 4.97e-05, "minutes": 98.49}
+{"event": "train", "step": 8700, "loss": 0.3339, "lr": 4.87e-05, "minutes": 99.63}
+{"event": "train", "step": 8800, "loss": 0.3341, "lr": 4.78e-05, "minutes": 100.78}
+{"event": "train", "step": 8900, "loss": 0.3399, "lr": 4.69e-05, "minutes": 101.92}
+{"event": "train", "step": 9000, "loss": 0.3285, "lr": 4.6e-05, "minutes": 103.06}
+{"event": "train", "step": 9100, "loss": 0.3437, "lr": 4.51e-05, "minutes": 104.2}
+{"event": "eval", "step": 9169, "tokens_seen": 300449792, "epochs": 0.271, "minutes": 105.0, "val_loss": 0.3359, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h4 b5 15.h5 b4 16.h6 g6 17.Qf4 Nh5 18.Bxe7 Rxe7 19.Qg5 f6 20.Qd2 bxc3 21.bxc3 Rb8 22.Rab1 Qc7 23.Nxh5 gxh5 24.Qd1 Bg4 25.Nh2 Bxe2 26.Rxe2 Qf4 27.Rxe7 Nxe7 28.Qf3 Qxf3 29.N"}
+{"event": "train", "step": 9200, "loss": 0.3259, "lr": 4.42e-05, "minutes": 105.39}
+{"event": "train", "step": 9300, "loss": 0.3392, "lr": 4.33e-05, "minutes": 106.53}
+{"event": "train", "step": 9400, "loss": 0.3321, "lr": 4.24e-05, "minutes": 107.67}
+{"event": "train", "step": 9500, "loss": 0.3359, "lr": 4.16e-05, "minutes": 108.81}
+{"event": "train", "step": 9600, "loss": 0.3282, "lr": 4.07e-05, "minutes": 109.96}
+{"event": "train", "step": 9700, "loss": 0.338, "lr": 3.98e-05, "minutes": 111.1}
+{"event": "train", "step": 9800, "loss": 0.3448, "lr": 3.9e-05, "minutes": 112.24}
+{"event": "train", "step": 9900, "loss": 0.3437, "lr": 3.81e-05, "minutes": 113.38}
+{"event": "train", "step": 10000, "loss": 0.3363, "lr": 3.73e-05, "minutes": 114.53}
+{"event": "train", "step": 10100, "loss": 0.3463, "lr": 3.64e-05, "minutes": 115.67}
+{"event": "train", "step": 10200, "loss": 0.3413, "lr": 3.56e-05, "minutes": 116.81}
+{"event": "train", "step": 10300, "loss": 0.3521, "lr": 3.48e-05, "minutes": 117.95}
+{"event": "train", "step": 10400, "loss": 0.3405, "lr": 3.4e-05, "minutes": 119.1}
+{"event": "eval", "step": 10479, "tokens_seen": 343375872, "epochs": 0.31, "minutes": 120.01, "val_loss": 0.3419, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.Nbd2 b5 9.a3 Be7 10.Qc2 a5 11.Bxf6 Bxf6 12.O-O O-O 13.Rfe1 Bd7 14.h3 b4 15.axb4 axb4 16.Rxa8 Qxa8 17.Nh2 b3 18.Qb1 Qa2 19.g3 Bxh3 20.Ndf3 Re8 21.Nd2 g6 22.Nxc4 Bg5 23.Nd6 Bxe2 24.Nxe8 Bxg3 25.fxg3 Bxc4 26.Nf6+ Kg7 27.Qc1 Qa8 28.Re7 Qc8 2"}
+{"event": "checkpoint", "file": "ckpt_h02.pt", "step": 10479, "minutes": 120.01}
+{"event": "train", "step": 10500, "loss": 0.3385, "lr": 3.31e-05, "minutes": 120.28}
+{"event": "train", "step": 10600, "loss": 0.3449, "lr": 3.23e-05, "minutes": 121.42}
+{"event": "train", "step": 10700, "loss": 0.3372, "lr": 3.16e-05, "minutes": 122.56}
+{"event": "train", "step": 10800, "loss": 0.3493, "lr": 3.08e-05, "minutes": 123.71}
+{"event": "train", "step": 10900, "loss": 0.3274, "lr": 3e-05, "minutes": 124.85}
+{"event": "train", "step": 11000, "loss": 0.3283, "lr": 2.93e-05, "minutes": 125.99}
+{"event": "train", "step": 11100, "loss": 0.3221, "lr": 2.85e-05, "minutes": 127.13}
+{"event": "train", "step": 11200, "loss": 0.332, "lr": 2.78e-05, "minutes": 128.28}
+{"event": "train", "step": 11300, "loss": 0.346, "lr": 2.71e-05, "minutes": 129.42}
+{"event": "train", "step": 11400, "loss": 0.3383, "lr": 2.63e-05, "minutes": 130.56}
+{"event": "train", "step": 11500, "loss": 0.3384, "lr": 2.56e-05, "minutes": 131.7}
+{"event": "train", "step": 11600, "loss": 0.3322, "lr": 2.5e-05, "minutes": 132.85}
+{"event": "train", "step": 11700, "loss": 0.3457, "lr": 2.43e-05, "minutes": 133.99}
+{"event": "eval", "step": 11788, "tokens_seen": 386269184, "epochs": 0.348, "minutes": 135.01, "val_loss": 0.3397, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h4 b5 15.h5 b4 16.h6 g6 17.Qf4 Nh5 18.Bxe7 Rxe7 19.Qg5 f6 20.Qd2 bxc3 21.bxc3 Rb8 22.Rab1 Rxb1 23.Rxb1 Qc7 24.Qd1 Nf4 25.Bf1 Na5 26.Ne2 Nxe2+ 27.Bxe2 Nb7 28.Rb4 Bf5 29.Rxb"}
+{"event": "train", "step": 11800, "loss": 0.3517, "lr": 2.36e-05, "minutes": 135.17}
+{"event": "train", "step": 11900, "loss": 0.3451, "lr": 2.29e-05, "minutes": 136.31}
+{"event": "train", "step": 12000, "loss": 0.34, "lr": 2.23e-05, "minutes": 137.45}
+{"event": "train", "step": 12100, "loss": 0.3242, "lr": 2.17e-05, "minutes": 138.6}
+{"event": "train", "step": 12200, "loss": 0.3407, "lr": 2.11e-05, "minutes": 139.74}
+{"event": "train", "step": 12300, "loss": 0.3307, "lr": 2.05e-05, "minutes": 140.88}
+{"event": "train", "step": 12400, "loss": 0.345, "lr": 1.99e-05, "minutes": 142.02}
+{"event": "train", "step": 12500, "loss": 0.3484, "lr": 1.93e-05, "minutes": 143.17}
+{"event": "train", "step": 12600, "loss": 0.3462, "lr": 1.88e-05, "minutes": 144.31}
+{"event": "train", "step": 12700, "loss": 0.3349, "lr": 1.83e-05, "minutes": 145.45}
+{"event": "train", "step": 12800, "loss": 0.3276, "lr": 1.77e-05, "minutes": 146.59}
+{"event": "train", "step": 12900, "loss": 0.3534, "lr": 1.72e-05, "minutes": 147.74}
+{"event": "train", "step": 13000, "loss": 0.3394, "lr": 1.67e-05, "minutes": 148.88}
+{"event": "eval", "step": 13098, "tokens_seen": 429195264, "epochs": 0.387, "minutes": 150.01, "val_loss": 0.3375, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h3 b5 15.a3 a5 16.Bf1 b4 17.axb4 axb4 18.Rxa8 Rxa8 19.Bxf6 Bxf6 20.Nh5 Be7 21.Ne5 Nxe5 22.dxe5 g6 23.Nf4 bxc3 24.bxc3 Ra3 25.Nxe6 fxe6 26.Qh6 Qa7 27.Re3 Ra1 28.Rf3 Qd7 29."}
+{"event": "train", "step": 13100, "loss": 0.3362, "lr": 1.62e-05, "minutes": 150.06}
+{"event": "train", "step": 13200, "loss": 0.3176, "lr": 1.58e-05, "minutes": 151.2}
+{"event": "train", "step": 13300, "loss": 0.3232, "lr": 1.53e-05, "minutes": 152.34}
+{"event": "train", "step": 13400, "loss": 0.3406, "lr": 1.49e-05, "minutes": 153.48}
+{"event": "train", "step": 13500, "loss": 0.332, "lr": 1.45e-05, "minutes": 154.63}
+{"event": "train", "step": 13600, "loss": 0.3335, "lr": 1.41e-05, "minutes": 155.77}
+{"event": "train", "step": 13700, "loss": 0.351, "lr": 1.38e-05, "minutes": 156.91}
+{"event": "train", "step": 13800, "loss": 0.3297, "lr": 1.34e-05, "minutes": 158.05}
+{"event": "train", "step": 13900, "loss": 0.3302, "lr": 1.31e-05, "minutes": 159.2}
+{"event": "train", "step": 14000, "loss": 0.331, "lr": 1.27e-05, "minutes": 160.34}
+{"event": "train", "step": 14100, "loss": 0.3236, "lr": 1.24e-05, "minutes": 161.48}
+{"event": "train", "step": 14200, "loss": 0.3226, "lr": 1.21e-05, "minutes": 162.62}
+{"event": "train", "step": 14300, "loss": 0.3298, "lr": 1.19e-05, "minutes": 163.77}
+{"event": "train", "step": 14400, "loss": 0.3447, "lr": 1.16e-05, "minutes": 164.91}
+{"event": "eval", "step": 14407, "tokens_seen": 472088576, "epochs": 0.426, "minutes": 165.0, "val_loss": 0.3321, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h3 b5 15.a3 a5 16.Bf1 b4 17.axb4 axb4 18.Rxa8 Rxa8 19.Bxf6 Bxf6 20.Nh5 Be7 21.Ne5 Nxe5 22.Rxe5 g6 23.Nf4 Bd6 24.Re1 Ra2 25.cxb4 Qb7 26.Nxe6 fxe6 27.Rxe6 Rxb2 28.Qe3 Qc7 29"}
+{"event": "train", "step": 14500, "loss": 0.3415, "lr": 1.14e-05, "minutes": 166.09}
+{"event": "train", "step": 14600, "loss": 0.3459, "lr": 1.12e-05, "minutes": 167.23}
+{"event": "train", "step": 14700, "loss": 0.3349, "lr": 1.1e-05, "minutes": 168.38}
+{"event": "train", "step": 14800, "loss": 0.3393, "lr": 1.08e-05, "minutes": 169.52}
+{"event": "train", "step": 14900, "loss": 0.3271, "lr": 1.06e-05, "minutes": 170.66}
+{"event": "train", "step": 15000, "loss": 0.3361, "lr": 1.05e-05, "minutes": 171.8}
+{"event": "train", "step": 15100, "loss": 0.3253, "lr": 1.04e-05, "minutes": 172.95}
+{"event": "train", "step": 15200, "loss": 0.3252, "lr": 1.02e-05, "minutes": 174.09}
+{"event": "train", "step": 15300, "loss": 0.3333, "lr": 1.02e-05, "minutes": 175.23}
+{"event": "train", "step": 15400, "loss": 0.3324, "lr": 1.01e-05, "minutes": 176.37}
+{"event": "train", "step": 15500, "loss": 0.3182, "lr": 1e-05, "minutes": 177.52}
+{"event": "train", "step": 15600, "loss": 0.3317, "lr": 1e-05, "minutes": 178.66}
+{"event": "train", "step": 15700, "loss": 0.3403, "lr": 1e-05, "minutes": 179.8}
+{"event": "eval", "step": 15717, "tokens_seen": 515014656, "epochs": 0.464, "minutes": 180.01, "val_loss": 0.3378, "sample": ";1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 c4 6.Be2 Nf6 7.Bg5 Nc6 8.O-O Be7 9.Re1 O-O 10.Nbd2 Bf5 11.Nf1 Re8 12.Ng3 Be6 13.Qd2 Qd7 14.h4 b5 15.h5 b4 16.h6 g6 17.Qf4 Nh5 18.Bxe7 Nxe7 19.Qg5 Nxg3 20.fxg3 a5 21.Ne5 Qd8 22.Qxe7 Qxe7 23.Nc6 Qg5 24.g4 bxc3 25.bxc3 a4 26.Rab1 a3 27.Rb6 Qd2 28.Rc1 Rac8 29.Ne5 Qx"}
+{"event": "checkpoint", "file": "ckpt_h03.pt", "step": 15717, "minutes": 180.01}
+{"event": "end", "steps": 15717, "tokens_seen": 515014656, "epochs": 0.464, "minutes": 180.01, "tokens_per_sec": 47684, "best_val_loss": 0.3321, "peak_allocated_gib": 5.685}

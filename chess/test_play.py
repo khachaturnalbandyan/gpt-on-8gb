@@ -73,3 +73,12 @@ def test_parse_clock():
     assert parse_clock("60") == (60.0, 0.0)
     with pytest.raises(ValueError):
         parse_clock("fast")
+
+
+def test_model_player_uses_retry_temperature_only_for_the_same_prompt():
+    from play import ModelPlayer
+    player = ModelPlayer(None, " ", "cpu", 0, None, retry_temperature=0.7)
+    assert player.temperature_for(";1.e4") == 0
+    assert player.temperature_for(";1.e4") == 0.7  # retry
+    assert player.temperature_for(";1.e4 e5") == 0  # next move
+    assert ModelPlayer(None, " ", "cpu", 0.7, None).temperature_for(";1.e4") == 0.7

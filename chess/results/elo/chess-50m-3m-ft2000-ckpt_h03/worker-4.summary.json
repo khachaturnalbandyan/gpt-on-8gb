@@ -1,0 +1,34 @@
+{
+  "checkpoint": "runs/chess-50m-3m-ft2000/ckpt_h03.pt",
+  "games_file": "results/elo/chess-50m-3m-ft2000-ckpt_h03/worker-4.jsonl",
+  "sf_time": null,
+  "sf_clock": "120+1",
+  "per_level": {
+    "elo 1320": {
+      "win": 1,
+      "draw": 1,
+      "loss": 8,
+      "forfeits": 1,
+      "score": 0.15,
+      "elo_estimate": 1019
+    },
+    "elo 1500": {
+      "win": 1,
+      "draw": 3,
+      "loss": 6,
+      "forfeits": 1,
+      "score": 0.25,
+      "elo_estimate": 1309
+    },
+    "elo 1700": {
+      "win": 0,
+      "draw": 0,
+      "loss": 10,
+      "forfeits": 2,
+      "score": 0.0,
+      "elo_estimate": null
+    }
+  },
+  "elo_estimate": 1134,
+  "elo_standard_error": 97
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess GPT match</title>
+<!-- piece images (cburnett set, embedded SVGs) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.1.1/assets/chessground.cburnett.css">
+<style>
+  :root { --bg: #312e2b; --panel: #262421; --panel2: #21201d; --fg: #ffffff; --dim: #a7a6a2;
+          --light: #ebecd0; --dark: #779556; --hl: rgba(255, 255, 51, .5); --sel: rgba(255, 255, 51, .55);
+          --dot: rgba(0, 0, 0, .14); --btn: #81b64c; --btn-dark: #45753c; --red: #e02828; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+         margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start;
+         gap: 24px; padding: 20px 16px; flex-wrap: wrap; }
+  #left { --size: min(86vh - 110px, 100vw - 32px, 780px); width: var(--size); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+  .who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+  .avatar { width: 36px; height: 36px; border-radius: 4px; display: grid; place-items: center; font-size: 22px;
+            background: #4b4847; }
+  .sub { color: var(--dim); font-weight: 400; font-size: 13px; }
+  .clock { font: 600 26px "Consolas", "DejaVu Sans Mono", monospace; padding: 4px 12px; border-radius: 4px;
+           background: #989795; color: #2b2a28; min-width: 112px; text-align: right; }
+  .clock.active { background: #ffffff; color: #000; }
+  .clock.low { background: var(--red); color: #fff; }
+  .thinking { color: var(--dim); font-size: 13px; visibility: hidden; }
+  .thinking.on { visibility: visible; }
+
+  .cg-wrap { position: relative; width: var(--size); height: var(--size); user-select: none; touch-action: none;
+             border-radius: 3px; overflow: hidden; }
+  #board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+           width: 100%; height: 100%; }
+  .sq { position: relative; }
+  .sq.l { background: var(--light); } .sq.d { background: var(--dark); }
+  .sq.last::before, .sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--hl); }
+  .sq.sel::before { background: var(--sel); }
+  .sq.hover { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .65); }
+  .sq.dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 33%; height: 33%;
+                   transform: translate(-50%, -50%); border-radius: 50%; background: var(--dot); }
+  .sq.ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+                    box-shadow: inset 0 0 0 calc(var(--size) / 8 * .09) var(--dot); }
+  .coord { position: absolute; font-size: calc(var(--size) / 8 * .19); font-weight: 700; pointer-events: none; }
+  .coord.rank { left: 4%; top: 3%; } .coord.file { right: 5%; bottom: 2%; }
+  .sq.l .coord { color: var(--dark); } .sq.d .coord { color: var(--light); }
+  piece { position: absolute; inset: 0; background-size: cover; z-index: 2; cursor: grab; }
+  piece.drag { position: fixed; inset: auto; width: calc(var(--size) / 8); height: calc(var(--size) / 8);
+               z-index: 10; cursor: grabbing; pointer-events: none; }
+  piece.ghost { opacity: .35; }
+
+  #promo { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); display: none; z-index: 20;
+           place-items: center; }
+  #promo.on { display: grid; }
+  #promo .box { display: flex; gap: 6px; background: #fff; padding: 8px; border-radius: 6px; }
+  #promo piece { position: relative; display: block; width: calc(var(--size) / 8); height: calc(var(--size) / 8);
+                 cursor: pointer; border-radius: 4px; }
+  #promo piece:hover { background-color: #e6e6e6; }
+
+  #result { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 15;
+            background: var(--panel); border-radius: 8px; padding: 22px 30px; text-align: center; display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5); min-width: 260px; }
+  #result.on { display: block; }
+  #result h2 { margin: 0 0 6px; font-size: 26px; }
+  #result p { margin: 0 0 16px; color: var(--dim); }
+
+  #side { width: 360px; max-width: calc(100vw - 32px); background: var(--panel); border-radius: 6px;
+          display: flex; flex-direction: column; height: min(86vh, 800px); }
+  #side h1 { font-size: 17px; margin: 0; padding: 14px 16px; background: var(--panel2);
+             border-radius: 6px 6px 0 0; }
+  #status { padding: 12px 16px 4px; font-size: 17px; font-weight: 600; min-height: 32px; }
+  #tries { padding: 0 16px; color: #ff8a80; font: 14px "Consolas", "DejaVu Sans Mono", monospace; min-height: 20px; }
+  #error { padding: 0 16px; color: #ff8a80; min-height: 18px; font-size: 14px; }
+  #moves { flex: 1; overflow-y: auto; margin-top: 8px; font-size: 15px; }
+  .mrow { display: grid; grid-template-columns: 48px 1fr 1fr; padding: 3px 16px; }
+  .mrow:nth-child(odd) { background: #2a2926; }
+  .mrow .n { color: var(--dim); }
+  .mrow .cur { font-weight: 700; background: #484644; border-radius: 3px; padding: 0 4px; margin-left: -4px;
+               justify-self: start; }
+  .buttons { padding: 12px 16px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button { font: 700 16px inherit; font-family: inherit; color: #fff; border: 0; border-radius: 6px; padding: 12px;
+           cursor: pointer; background: var(--btn); box-shadow: 0 4px 0 var(--btn-dark); }
+  button:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--btn-dark); }
+  button.grey { background: #4b4847; box-shadow: 0 4px 0 #353331; grid-column: span 2; }
+  @media (max-width: 760px) { #side { height: auto; } #moves { max-height: 220px; } }
+</style>
+</head>
+<body>
+<div id="left">
+  <div class="bar">
+    <div class="who"><div class="avatar">🤖</div><div>Chess GPT
+      <div class="thinking" id="thinking">thinking…</div></div></div>
+  </div>
+  <div class="cg-wrap" id="wrap">
+    <div id="board"></div>
+    <div id="promo"><div class="box" id="promoBox"></div></div>
+    <div id="result"><h2 id="resTitle"></h2><p id="resReason"></p>
+      <button onclick="hideResult()">Close</button></div>
+  </div>
+  <div class="bar">
+    <div class="who"><div class="avatar">🙂</div><div>You <span class="sub" id="you"></span></div></div>
+    <div class="clock" id="clock">10:00</div>
+  </div>
+</div>
+<div id="side">
+  <h1>Match vs Chess GPT</h1>
+  <div id="status">Start a game.</div>
+  <div id="tries"></div>
+  <div id="error"></div>
+  <div id="moves"></div>
+  <div class="buttons">
+    <button onclick="newGame('white')">Play white</button>
+    <button onclick="newGame('black')">Play black</button>
+    <button class="grey" onclick="resign()">Resign</button>
+  </div>
+</div>
+<script>
+const FILES = "abcdefgh";
+const NAMES = {k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn"};
+let state = null, selected = null, clockAt = 0, pending = null, drag = null, resultShown = false;
+
+function parseFen(fen) {
+  const pos = {};
+  fen.split(" ")[0].split("/").forEach((row, r) => {
+    let f = 0;
+    for (const ch of row) {
+      if (/\d/.test(ch)) { f += +ch; continue; }
+      pos[FILES[f] + (8 - r)] = ch; f++;
+    }
+  });
+  return pos;
+}
+
+const isWhite = p => p === p.toUpperCase();
+const humanIsWhite = () => state && state.human_color === "white";
+const mine = p => p && isWhite(p) === humanIsWhite();
+const canMove = () => state && state.fen && state.your_turn && !state.result && !pending;
+
+function pieceEl(p) {
+  const el = document.createElement("piece");
+  el.className = `${NAMES[p.toLowerCase()]} ${isWhite(p) ? "white" : "black"}`;
+  return el;
+}
+
+function position() {
+  if (!state || !state.fen) return parseFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR");
+  const pos = parseFen(state.fen);
+  if (pending) {                                   // show my move at once, before the model answers
+    const [from, to] = [pending.slice(0, 2), pending.slice(2, 4)];
+    let p = pos[from];
+    if (pending.length > 4) p = humanIsWhite() ? pending[4].toUpperCase() : pending[4];
+    if (p && p.toLowerCase() === "k" && Math.abs(FILES.indexOf(from[0]) - FILES.indexOf(to[0])) === 2) {
+      const r = from[1], kingside = to[0] === "g";   // castling: move the rook too
+      pos[(kingside ? "f" : "d") + r] = pos[(kingside ? "h" : "a") + r];
+      delete pos[(kingside ? "h" : "a") + r];
+    }
+    if (p && p.toLowerCase() === "p" && from[0] !== to[0] && !pos[to]) delete pos[to[0] + from[1]];  // en passant
+    delete pos[from]; pos[to] = p;
+  }
+  return pos;
+}
+
+function targetsOf(sq) {
+  return state && state.legal ? state.legal.filter(m => m.startsWith(sq)).map(m => m.slice(2, 4)) : [];
+}
+
+function draw() {
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+  const pos = position();
+  const flip = state && state.human_color === "black";
+  const lastUci = pending || (state && state.last_move);
+  const last = lastUci ? [lastUci.slice(0, 2), lastUci.slice(2, 4)] : [];
+  const targets = selected ? targetsOf(selected) : [];
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const f = flip ? 7 - col : col, r = flip ? row + 1 : 8 - row;
+      const sq = FILES[f] + r;
+      const div = document.createElement("div");
+      div.className = "sq " + ((f + r) % 2 ? "l" : "d");
+      div.dataset.sq = sq;
+      if (sq === selected) div.classList.add("sel");
+      else if (last.includes(sq)) div.classList.add("last");
+      if (targets.includes(sq)) div.classList.add(pos[sq] ? "ring" : "dot");
+      if (col === 0) div.insertAdjacentHTML("beforeend", `<span class="coord rank">${r}</span>`);
+      if (row === 7) div.insertAdjacentHTML("beforeend", `<span class="coord file">${FILES[f]}</span>`);
+      if (pos[sq]) div.appendChild(pieceEl(pos[sq]));
+      board.appendChild(div);
+    }
+  }
+}
+
+function moveRows() {
+  const text = state && state.moves ? state.moves.replace(/^;/, "") : "";
+  const sans = text.split(" ").filter(t => t).map(t => t.replace(/^\d+\./, ""));
+  if (pending) sans.push("…");
+  const box = document.getElementById("moves");
+  box.innerHTML = "";
+  for (let i = 0; i < sans.length; i += 2) {
+    const row = document.createElement("div");
+    row.className = "mrow";
+    const cell = j => sans[j] === undefined ? "<span></span>"
+      : `<span class="${j === sans.length - 1 ? "cur" : ""}">${sans[j]}</span>`;
+    row.innerHTML = `<span class="n">${i / 2 + 1}.</span>${cell(i)}${cell(i + 1)}`;
+    box.appendChild(row);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+function render() {
+  draw();
+  moveRows();
+  document.getElementById("you").textContent = state && state.human_color ? `(${state.human_color})` : "";
+  document.getElementById("error").textContent = state && state.error ? state.error : "";
+  const tries = state && state.last_tries && state.last_tries.length
+    ? "Model's illegal tries: " + state.last_tries.map(t => (t || "(nothing)") + " ✗").join("  ") : "";
+  document.getElementById("tries").textContent = tries;
+  const thinking = !!pending || (state && state.fen && !state.your_turn && !state.result);
+  document.getElementById("thinking").classList.toggle("on", thinking);
+  let status = "Start a game.";
+  if (state && state.fen) {
+    if (state.result) status = resultText().title;
+    else status = thinking ? "Model is thinking…" : "Your move";
+  }
+  document.getElementById("status").textContent = status;
+  if (state && state.result && !resultShown) {
+    const {title, reason} = resultText();
+    document.getElementById("resTitle").textContent = title;
+    document.getElementById("resReason").textContent = reason;
+    document.getElementById("result").classList.add("on");
+    resultShown = true;
+  }
+  clockAt = performance.now();
+  tick();
+}
+
+function resultText() {
+  const title = {win: "Chess GPT won", loss: "You won!", draw: "Draw"}[state.result];
+  return {title, reason: "by " + state.reason.replaceAll("_", " ")};
+}
+function hideResult() { document.getElementById("result").classList.remove("on"); }
+
+function tick() {
+  if (!state || state.clock === undefined) return;
+  let s = state.clock;
+  const running = state.your_turn && !state.result && !pending;
+  if (running) s = Math.max(0, s - (performance.now() - clockAt) / 1000);
+  const el = document.getElementById("clock");
+  const tenths = s < 20 ? "." + Math.floor((s * 10) % 10) : "";
+  el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}${tenths}`;
+  el.classList.toggle("active", running);
+  el.classList.toggle("low", s < 30 && !state.result);
+}
+setInterval(tick, 100);
+
+async function post(path, body) {
+  try {
+    const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
+                                 body: JSON.stringify(body || {})});
+    state = await r.json();
+  } catch (e) {
+    state = {...(state || {}), error: "server not reachable: " + e.message};
+  }
+  pending = null;
+  selected = null;
+  render();
+}
+
+function tryMove(from, to) {
+  const moves = state.legal.filter(m => m.slice(0, 4) === from + to);
+  if (!moves.length) return false;
+  if (moves.length > 1) { askPromotion(from, to); return true; }
+  send(moves[0]);
+  return true;
+}
+
+function send(uci) {
+  pending = uci;
+  selected = null;
+  render();
+  post("/move", {uci});
+}
+
+function askPromotion(from, to) {
+  const box = document.getElementById("promoBox");
+  box.innerHTML = "";
+  for (const k of ["q", "r", "b", "n"]) {
+    const el = pieceEl(humanIsWhite() ? k.toUpperCase() : k);
+    el.onclick = () => { document.getElementById("promo").classList.remove("on"); send(from + to + k); };
+    box.appendChild(el);
+  }
+  document.getElementById("promo").classList.add("on");
+}
+
+function squareAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  const sq = el && el.closest(".sq");
+  return sq ? sq.dataset.sq : null;
+}
+
+const boardEl = document.getElementById("board");
+boardEl.addEventListener("pointerdown", e => {
+  if (!canMove() || e.button !== 0) return;
+  const sq = squareAt(e.clientX, e.clientY);
+  if (!sq) return;
+  const pos = position();
+  if (selected && selected !== sq && tryMove(selected, sq)) return;
+  if (!mine(pos[sq])) { selected = null; draw(); return; }
+  const wasSelected = selected === sq;
+  selected = sq;
+  draw();
+  const size = document.getElementById("wrap").clientWidth / 8;
+  const ghost = boardEl.querySelector(`[data-sq="${sq}"] piece`);
+  const floating = pieceEl(pos[sq]);
+  floating.classList.add("drag");
+  document.body.appendChild(floating);
+  drag = {from: sq, floating, ghost, wasSelected, size, moved: false};
+  moveFloating(e);
+  boardEl.setPointerCapture(e.pointerId);
+});
+
+function moveFloating(e) {
+  drag.floating.style.left = e.clientX - drag.size / 2 + "px";
+  drag.floating.style.top = e.clientY - drag.size / 2 + "px";
+}
+
+boardEl.addEventListener("pointermove", e => {
+  if (!drag) return;
+  drag.moved = true;
+  if (drag.ghost) drag.ghost.classList.add("ghost");
+  moveFloating(e);
+  boardEl.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
+  const sq = squareAt(e.clientX, e.clientY);
+  if (sq && targetsOf(drag.from).includes(sq)) boardEl.querySelector(`[data-sq="${sq}"]`).classList.add("hover");
+});
+
+function endDrag(e, cancelled) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  d.floating.remove();
+  if (d.ghost) d.ghost.classList.remove("ghost");
+  const sq = cancelled ? null : squareAt(e.clientX, e.clientY);
+  if (sq && sq !== d.from && tryMove(d.from, sq)) return;
+  if (sq === d.from && d.wasSelected && !d.moved) selected = null;   // second click on it: unselect
+  draw();
+}
+boardEl.addEventListener("pointerup", e => endDrag(e, false));
+boardEl.addEventListener("pointercancel", e => endDrag(e, true));
+
+function newGame(human) {
+  if (state && state.fen && !state.result && !confirm("Abandon the current game? (resign first)")) return;
+  resultShown = false;
+  hideResult();
+  post("/new", {human});
+}
+function resign() { if (state && state.fen && !state.result && confirm("Resign this game?")) post("/resign"); }
+
+fetch("/state").then(r => r.json()).then(s => {
+  state = s;
+  resultShown = !!(s && s.result);
+  render();
+});
+</script>
+</body>
+</html>

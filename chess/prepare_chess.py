@@ -1,10 +1,11 @@
-"""Filter a Lichess .pgn.zst month and encode the games as character tokens.
+"""Filter one or more Lichess .pgn.zst months and encode the games as character tokens.
 
 Each kept game becomes one line of plain move text, e.g. ";1.e4 e5 2.Nf3 Nc6 ...".
 Output (in --out-dir): train.bin / val.bin (uint16, same format as ../train.py),
 meta.json (vocab) and stats.json (counts, Elo histogram).
 
 Usage: python prepare_chess.py data/raw/lichess_db_standard_rated_2017-01.pgn.zst --out-dir data
+       python prepare_chess.py data/raw/*2017-0[123].pgn.zst --out-dir data-3m   (months read in the given order)
 """
 
 import argparse
@@ -25,7 +26,7 @@ MIN_ELO = 1800
 MIN_SECONDS = 180  # Lichess estimate base + 40*increment; below this is bullet
 MIN_PLIES = 20  # 10 full moves
 BAD_TERMINATIONS = {"Abandoned", "Rules infraction", "Unterminated"}
-VAL_EVERY = 100  # every 100th kept game goes to val (1%)
+VAL_EVERY = 100  # every 100th game passing the base filters goes to val (1%)
 FLUSH_CHARS = 50_000_000
 
 HEADER_RE = re.compile(r'^\[(\w+) "(.*)"\]$')
@@ -142,33 +143,68 @@ def decompressed_lines(path):
         raise RuntimeError(f"zstd failed on {path} (exit {proc.returncode})")
 
 
+def is_val_game(base_index):
+    """Val membership by the game's index among games passing the BASE filters (min Elo 1800).
+    So a stricter --min-elo never moves a base val game into train: its val is a subset of the base val
+    (data/val.bin and data-3m/val.bin), and its train never contains any base val game."""
+    return base_index % VAL_EVERY == 0
+
+
+def below_min_elo(headers, min_elo):
+    return min(int(headers["WhiteElo"]), int(headers["BlackElo"])) < min_elo
+
+
+def games_from(paths, read_lines=None):
+    """Yield (headers, movetext) for every game of every file, in the given order."""
+    read_lines = read_lines or decompressed_lines
+    for path in paths:
+        yield from iter_games(read_lines(path))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pgn_zst", type=Path)
+    parser.add_argument("pgn_zst", type=Path, nargs="+")
     parser.add_argument("--out-dir", type=Path, default=Path("data"))
     parser.add_argument("--max-games", type=int, default=None, help="stop after reading this many games (test)")
+    parser.add_argument("--min-elo", type=int, default=MIN_ELO,
+                        help=f"keep only games where both players are at least this (>= {MIN_ELO}; val split stays the base one)")
+    parser.add_argument("--min-plies", type=int, default=MIN_PLIES,
+                        help=f"keep only games at least this long (>= {MIN_PLIES}; val split stays the base one)")
     args = parser.parse_args()
-    if not args.pgn_zst.exists():
-        parser.error(f"not found: {args.pgn_zst}")
+    if args.min_plies < MIN_PLIES:
+        parser.error(f"--min-plies must be at least {MIN_PLIES} (the base filter)")
+    if args.min_elo < MIN_ELO:
+        parser.error(f"--min-elo must be at least {MIN_ELO} (the base filter)")
+    missing = [str(path) for path in args.pgn_zst if not path.exists()]
+    if missing:
+        parser.error(f"not found: {', '.join(missing)}")
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     train = TokenWriter(args.out_dir / "train.bin")
     val = TokenWriter(args.out_dir / "val.bin")
     reasons, elo_hist, plies_kept = Counter(), Counter(), []
-    read = kept = 0
+    read = kept = base_kept = 0
     started = time.time()
 
-    for headers, movetext in iter_games(decompressed_lines(args.pgn_zst)):
+    for headers, movetext in games_from(args.pgn_zst):
         read += 1
         moves = parse_moves(movetext)
         reason = reject_reason(headers, moves)
         text = format_game(moves) if reason is None else ""
         if reason is None and any(ch not in STOI for ch in text):
             reason = "bad_chars"
+        to_val = False
+        if reason is None:
+            to_val = is_val_game(base_kept)
+            base_kept += 1
+            if below_min_elo(headers, args.min_elo):
+                reason = "below_min_elo"
+            elif len(moves) < args.min_plies:
+                reason = "below_min_plies"
         if reason:
             reasons[reason] += 1
         else:
-            (val if kept % VAL_EVERY == 0 else train).add(text + " ")
+            (val if to_val else train).add(text + " ")
             kept += 1
             plies_kept.append(len(moves))
             avg_elo = (int(headers["WhiteElo"]) + int(headers["BlackElo"])) // 2
@@ -181,9 +217,9 @@ def main():
     train.close()
     val.close()
     stats = {
-        "source": args.pgn_zst.name,
-        "filters": {"min_elo_both": MIN_ELO, "min_estimated_seconds": MIN_SECONDS,
-                    "min_plies": MIN_PLIES, "dropped_terminations": sorted(BAD_TERMINATIONS)},
+        "source": args.pgn_zst[0].name if len(args.pgn_zst) == 1 else [path.name for path in args.pgn_zst],
+        "filters": {"min_elo_both": args.min_elo, "val_split_base_min_elo": MIN_ELO, "min_estimated_seconds": MIN_SECONDS,
+                    "min_plies": args.min_plies, "dropped_terminations": sorted(BAD_TERMINATIONS)},
         "games_read": read,
         "games_kept": kept,
         "rejected": dict(reasons),

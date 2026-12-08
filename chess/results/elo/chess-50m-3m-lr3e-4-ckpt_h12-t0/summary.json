@@ -1,0 +1,72 @@
+{
+  "checkpoint": "runs/chess-50m-3m-lr3e-4/ckpt_h12.pt",
+  "opponent": "elo",
+  "games": 300,
+  "sf_clock": "120+1",
+  "sf_time": null,
+  "per_level": {
+    "elo 1320": {
+      "win": 12,
+      "draw": 24,
+      "loss": 64,
+      "games": 100,
+      "forfeits": 18,
+      "score": 0.24,
+      "mean_plies": 86.1,
+      "as_white": {
+        "win": 6,
+        "draw": 14,
+        "loss": 30
+      },
+      "as_black": {
+        "win": 6,
+        "draw": 10,
+        "loss": 34
+      },
+      "elo_estimate": 1120
+    },
+    "elo 1500": {
+      "win": 5,
+      "draw": 27,
+      "loss": 68,
+      "games": 100,
+      "forfeits": 22,
+      "score": 0.185,
+      "mean_plies": 77.4,
+      "as_white": {
+        "win": 1,
+        "draw": 12,
+        "loss": 37
+      },
+      "as_black": {
+        "win": 4,
+        "draw": 15,
+        "loss": 31
+      },
+      "elo_estimate": 1242
+    },
+    "elo 1700": {
+      "win": 4,
+      "draw": 16,
+      "loss": 80,
+      "games": 100,
+      "forfeits": 21,
+      "score": 0.12,
+      "mean_plies": 74.5,
+      "as_white": {
+        "win": 2,
+        "draw": 9,
+        "loss": 39
+      },
+      "as_black": {
+        "win": 2,
+        "draw": 7,
+        "loss": 41
+      },
+      "elo_estimate": 1354
+    }
+  },
+  "elo_estimate": 1203,
+  "elo_standard_error": 27,
+  "elo_scale_note": "Stockfish UCI_Elo is anchored to CCRL Blitz only to about +-100 Elo"
+}

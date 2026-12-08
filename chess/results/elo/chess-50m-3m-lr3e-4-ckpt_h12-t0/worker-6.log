@@ -1,0 +1,64 @@
+elo 1320 game 0 white: loss (forfeit_illegal, 52 plies, 1 illegal turns)
+elo 1320 game 1 black: loss (forfeit_illegal, 59 plies, 3 illegal turns)
+elo 1320 game 2 white: loss (checkmate, 90 plies, 1 illegal turns)
+elo 1320 game 3 black: draw (threefold_repetition, 94 plies, 3 illegal turns)
+elo 1320 game 4 white: loss (checkmate, 70 plies, 1 illegal turns)
+elo 1320 game 5 black: loss (checkmate, 55 plies, 0 illegal turns)
+elo 1320 game 6 white: loss (forfeit_illegal, 120 plies, 3 illegal turns)
+elo 1320 game 7 black: draw (threefold_repetition, 136 plies, 0 illegal turns)
+elo 1320 game 8 white: win (checkmate, 67 plies, 2 illegal turns)
+elo 1320 game 9 black: draw (threefold_repetition, 96 plies, 0 illegal turns)
+elo 1500 game 0 white: loss (forfeit_illegal, 82 plies, 2 illegal turns)
+elo 1500 game 1 black: loss (checkmate, 45 plies, 0 illegal turns)
+elo 1500 game 2 white: loss (forfeit_illegal, 36 plies, 1 illegal turns)
+elo 1500 game 3 black: loss (checkmate, 37 plies, 1 illegal turns)
+elo 1500 game 4 white: loss (checkmate, 52 plies, 0 illegal turns)
+elo 1500 game 5 black: loss (checkmate, 67 plies, 0 illegal turns)
+elo 1500 game 6 white: draw (threefold_repetition, 83 plies, 0 illegal turns)
+elo 1500 game 7 black: win (checkmate, 70 plies, 0 illegal turns)
+elo 1500 game 8 white: loss (checkmate, 38 plies, 0 illegal turns)
+elo 1500 game 9 black: loss (checkmate, 87 plies, 1 illegal turns)
+elo 1700 game 0 white: loss (checkmate, 40 plies, 0 illegal turns)
+elo 1700 game 1 black: loss (checkmate, 111 plies, 0 illegal turns)
+elo 1700 game 2 white: win (checkmate, 65 plies, 1 illegal turns)
+elo 1700 game 3 black: loss (checkmate, 77 plies, 1 illegal turns)
+elo 1700 game 4 white: loss (checkmate, 76 plies, 0 illegal turns)
+elo 1700 game 5 black: loss (forfeit_illegal, 59 plies, 2 illegal turns)
+elo 1700 game 6 white: draw (threefold_repetition, 78 plies, 0 illegal turns)
+elo 1700 game 7 black: loss (forfeit_illegal, 63 plies, 1 illegal turns)
+elo 1700 game 8 white: loss (checkmate, 52 plies, 2 illegal turns)
+elo 1700 game 9 black: loss (checkmate, 33 plies, 0 illegal turns)
+{
+  "checkpoint": "runs/chess-50m-3m-lr3e-4/ckpt_h12.pt",
+  "games_file": "results/elo/chess-50m-3m-lr3e-4-ckpt_h12-t0/worker-6.jsonl",
+  "sf_time": null,
+  "sf_clock": "120+1",
+  "per_level": {
+    "elo 1320": {
+      "win": 1,
+      "draw": 3,
+      "loss": 6,
+      "forfeits": 3,
+      "score": 0.25,
+      "elo_estimate": 1129
+    },
+    "elo 1500": {
+      "win": 1,
+      "draw": 1,
+      "loss": 8,
+      "forfeits": 2,
+      "score": 0.15,
+      "elo_estimate": 1199
+    },
+    "elo 1700": {
+      "win": 1,
+      "draw": 1,
+      "loss": 8,
+      "forfeits": 2,
+      "score": 0.15,
+      "elo_estimate": 1399
+    }
+  },
+  "elo_estimate": 1205,
+  "elo_standard_error": 86
+}

@@ -1,0 +1,5 @@
+checkpoint,minutes,step,val_loss,positions,legal_pct,legal_pct_opening,legal_pct_middle,legal_pct_late,positions_opening,positions_middle,positions_late
+ckpt_h00.pt,0.0,0,0.3403,1000,98.5,100.0,98.5,96.5,289,481,230
+ckpt_h01.pt,60.01,5241,0.3519,1000,98.8,100.0,98.5,97.8,289,481,230
+ckpt_h02.pt,120.01,10479,0.3419,1000,98.3,100.0,98.3,96.1,289,481,230
+ckpt_h03.pt,180.01,15717,0.3378,1000,98.2,100.0,97.7,97.0,289,481,230

@@ -163,4 +163,52 @@ alternating, sampling temperature 0.7. An illegal move gets 5 more tries; after 
   itself anchored to CCRL Blitz only to about ±100. 950 is below the lowest setting (1320), so it is an extrapolation.
 - Losses: 201 by checkmate, 72 by no legal move. Draws: 21 by threefold repetition, 1 by insufficient material.
 
-Tests: `cd chess && python -m pytest` (22 tests, no GPU or Stockfish needed).
+### Part 2: a stronger model, and games against a human
+
+Same model size and code, three changes. Every number below is in the files named next to it.
+
+- More data: January to March 2017, same filters. 32,222,392 games read, 4,567,459 kept, 1.92B training characters
+  (`prepare_chess.py` takes several `.pgn.zst` files; `results/data-3m-stats.json`). The val split is decided on the
+  1800+ base before any extra filter, so `data/val.bin` (January) never overlaps any later training set.
+- Lower learning rate: 3e-4 instead of 6e-4, 12 h, 1.07 epochs, 47,443 characters/s, peak 5.50 GiB, no loss spike
+  (`runs/chess-50m-3m-lr3e-4/log.jsonl`).
+- Same held-out January games for both models (`val_compare.py`, every character of `data/val.bin`,
+  `results/val_compare_v5val.json`): val loss 0.3641 → 0.3427. Legal moves 98.0 % → 98.5 %, late 94.3 % → 96.5 %
+  (`results/legal-chess-50m-3m-lr3e-4-p1000.csv`).
+
+Against Stockfish (same setup as above, 300 games each; `results/elo/*/summary.json`):
+
+| Model | Sampling | Win | Draw | Loss | Lost by no legal move | Estimate (±SE) |
+|---|---|---|---|---|---|---|
+| 1 month, 12 h | temperature 0.7 | 5 | 22 | 273 | 72 | ≈ 950 (±45) |
+| 3 months, 12 h | temperature 0.7 | 13 | 33 | 254 | 54 | ≈ 1070 (±35) |
+| + 3 h fine-tune, 2000+ games only (`--init-from`, lr 1e-4) | temperature 0.7 | 16 | 29 | 255 | 70 | ≈ 1077 (±34) |
+| 3 months, 12 h | temperature 0, retries 0.7 | 21 | 67 | 212 | 61 | ≈ 1203 (±27) |
+| + 3 h fine-tune, games of 80+ half-moves only | temperature 0, retries 0.7 | 34 | 62 | 204 | 54 | ≈ 1245 (±26) |
+
+Temperature 0 plays the most likely move. A retry after an illegal move uses `--retry-temperature`, because at
+temperature 0 the retry would repeat the same illegal move. The last two rows differ by less than the error.
+
+#### Against a human (`human_match.py`, `board.html`)
+
+`human_match.py <checkpoint> --temperature 0 --retry-temperature 0.7` serves a drag-and-drop board on
+`http://127.0.0.1:8765` (CPU is enough). The human plays on a 10 min + 5 s clock; the model has no clock and the
+same 6-tries rule. Games are saved to `results/games-human.jsonl`.
+
+- 10 games: games 1–5 against the 3-month model, games 6–10 against the long-games fine-tune. The human won all 10,
+  every one by checkmate.
+- The model tried an illegal move in 7 turns: once it wrote nothing while in check; the other 6 times it tried to
+  move its king onto an attacked square.
+- `analyze_games.py`: Stockfish 17.1 at depth 16, one thread (repeatable), evals clamped to ±10 pawns, on every
+  position of every game (`results/analysis-games-human.json`). Average centipawn loss per move, model vs human,
+  with the endgame defined by pieces left (6 or fewer queens, rooks, bishops and knights in total):
+
+| Phase | Model | Human |
+|---|---|---|
+| Opening (before ply 20) | 24 | 33 |
+| Middle game | 104 | 74 |
+| Endgame | 47 | 20 |
+
+The model entered the endgame level or ahead in 4 games (eval −0.4 to +4.3) and lost all 4.
+
+Tests: `cd chess && python -m pytest` (45 tests, no GPU or Stockfish needed).

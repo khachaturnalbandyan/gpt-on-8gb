@@ -1,7 +1,7 @@
 import numpy as np
 
-from prepare_chess import (LOOKUP, VOCAB, estimated_seconds, format_game, iter_games, parse_moves,
-                           reject_reason)
+from prepare_chess import (LOOKUP, VOCAB, below_min_elo, estimated_seconds, format_game, games_from, is_val_game,
+                           iter_games, parse_moves, reject_reason)
 
 GOOD_HEADERS = {"WhiteElo": "1900", "BlackElo": "1850", "TimeControl": "300+0", "Termination": "Normal"}
 TWENTY_PLIES = ["e4", "e5"] * 10
@@ -46,3 +46,18 @@ def test_lookup_round_trip():
     text = ";1.e4 e5 2.Nf3 O-O#"
     ids = LOOKUP[np.frombuffer(text.encode("ascii"), dtype=np.uint8)]
     assert "".join(VOCAB[i] for i in ids) == text
+
+
+def test_games_from_reads_files_in_order():
+    files = {"jan": ['[Event "a"]', "", "1. e4 1-0", ""], "feb": ['[Event "b"]', "", "1. d4 0-1", ""]}
+    games = list(games_from(["jan", "feb"], read_lines=lambda path: files[path]))
+    assert [h["Event"] for h, _ in games] == ["a", "b"]
+
+
+def test_val_split_uses_base_index():
+    assert [i for i in range(250) if is_val_game(i)] == [0, 100, 200]
+
+
+def test_below_min_elo():
+    assert below_min_elo({"WhiteElo": "2100", "BlackElo": "1999"}, 2000)
+    assert not below_min_elo({"WhiteElo": "2000", "BlackElo": "2400"}, 2000)

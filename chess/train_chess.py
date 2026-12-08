@@ -42,6 +42,18 @@ def load_tokens(path):
     return np.memmap(path, dtype=np.uint16, mode="r")
 
 
+def init_from(model, config, path, device):
+    """Load a checkpoint's weights into `model`; its config must match (same architecture)."""
+    if not path.exists():
+        raise SystemExit(f"--init-from {path} not found")
+    state = torch.load(path, map_location=device, weights_only=False)
+    theirs = {k: v for k, v in state["config"].items() if k != "gradient_checkpointing"}
+    ours = {k: v for k, v in config.to_dict().items() if k != "gradient_checkpointing"}
+    if theirs != ours:
+        raise SystemExit(f"--init-from config {theirs} does not match {ours}")
+    model.load_state_dict(state["model"])
+
+
 def get_batch(data, batch_size, block_size, device):
     starts = np.random.randint(0, len(data) - block_size - 1, size=batch_size)
     rows = torch.from_numpy(np.stack([data[s : s + block_size + 1] for s in starts]).astype(np.int64))
@@ -103,6 +115,8 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--out-dir", type=Path, default=None, help="default: runs/<name>")
     parser.add_argument("--resume", action="store_true", help="continue from <out-dir>/last.pt")
+    parser.add_argument("--init-from", type=Path, default=None,
+                        help="fine-tune: start from this checkpoint's weights (fresh optimizer, LR schedule and clock)")
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda", help="cpu only for smoke tests")
     args = parser.parse_args()
     if args.device == "cuda" and not torch.cuda.is_available():
@@ -123,13 +137,15 @@ def main():
     config = GPTConfig(vocab_size=meta["vocab_size"], block_size=args.block_size, n_layer=args.n_layer,
                        n_head=args.n_head, n_embd=args.n_embd, gradient_checkpointing=args.checkpointing)
     model = GPT(config).to(args.device)
+    if args.init_from and not args.resume:
+        init_from(model, config, args.init_from, args.device)
     optimizer = make_optimizer(args.optimizer, model) if args.device == "cuda" else \
         torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.1)
     parameters = sum(p.numel() for p in model.parameters())
     tokens_per_step = args.batch_size * args.accumulation * args.block_size
     run_info = {"event": "start", "name": args.name, "parameters": parameters, "config": config.to_dict(),
                 "batch_size": args.batch_size, "accumulation": args.accumulation, "optimizer": args.optimizer,
-                "lr": args.lr, "hours": args.hours, "tokens_per_step": tokens_per_step,
+                "lr": args.lr, "hours": args.hours, "init_from": str(args.init_from) if args.init_from else None, "tokens_per_step": tokens_per_step,
                 "train_chars": len(train_data), "device": torch.cuda.get_device_name() if args.device == "cuda" else "cpu"}
 
     def log(record):

@@ -5,7 +5,8 @@
 #
 # Usage: run_elo_matches.sh <checkpoint> <games per level> <workers> <device cpu|cuda> <elo>...
 #   e.g. run_elo_matches.sh runs/chess-50m-12h/ckpt_h12.pt 100 8 cuda 1320 1500 1700
-# Output: results/elo/<run>-<ckpt>/worker-N.jsonl, worker-N.log, summary.json
+# Output: results/elo/<run>-<ckpt>[-t<T>]/worker-N.jsonl, worker-N.log, summary.json
+# Optional env: TEMPERATURE (default 0.7, play.py's) and RETRY_TEMPERATURE (retries after an illegal move).
 set -eu
 cd "$(dirname "$0")"
 CKPT=${1:?checkpoint}
@@ -21,14 +22,15 @@ if [ $(( PER_WORKER * WORKERS )) -ne "$GAMES" ] || [ $(( PER_WORKER % 2 )) -ne 0
 fi
 
 PY=${PY:-python}
-OUT="results/elo/$(basename "$(dirname "$CKPT")")-$(basename "$CKPT" .pt)"
+OUT="results/elo/$(basename "$(dirname "$CKPT")")-$(basename "$CKPT" .pt)${TEMPERATURE:+-t$TEMPERATURE}"
+SAMPLING=(${TEMPERATURE:+--temperature "$TEMPERATURE"} ${RETRY_TEMPERATURE:+--retry-temperature "$RETRY_TEMPERATURE"})
 mkdir -p "$OUT"
 export OMP_NUM_THREADS=1
 [ "$DEVICE" = "cpu" ] && export CUDA_VISIBLE_DEVICES=
 
 pids=()
 for i in $(seq 0 $(( WORKERS - 1 ))); do
-    $PY play.py "$CKPT" --elo "$@" --games "$PER_WORKER" --device "$DEVICE" --seed $(( 1337 + i )) \
+    $PY play.py "$CKPT" --elo "$@" --games "$PER_WORKER" --device "$DEVICE" --seed $(( 1337 + i )) "${SAMPLING[@]}" \
         --out "$OUT/worker-$i.jsonl" > "$OUT/worker-$i.log" 2>&1 &
     pids+=($!)
 done
